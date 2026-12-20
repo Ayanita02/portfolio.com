@@ -486,33 +486,17 @@ $("#snippet").onclick = () =>
   showCode(
     "Browser automation",
     "Coupon boundary test",
-    "This TestNG example assumes Selenium WebDriver has just opened the coupon demo. It runs the three checks, retests the fix and verifies the discount at the exact threshold.",
+    "My Selenium suite opens a local checkout form in Chrome. This test runs once per row of basket values and coupon codes. The Gherkin scenario below describes the rule in plain English.",
     [
       [
-        "Java · Selenium WebDriver + TestNG",
-        `@Test
-public void couponAtThreshold() {
-    By run = By.id("suite");
-    By result = By.cssSelector(
-        "#rows > div:nth-child(2) strong");
-    WebDriverWait wait = new WebDriverWait(
-        driver, Duration.ofSeconds(8));
-
-    driver.findElement(run).click();
-    wait.until(ExpectedConditions
-        .textToBePresentInElementLocated(
-            run, "Retest fix"));
-    Assert.assertTrue(driver.findElement(result)
-        .getText().contains("Fail"));
-
-    driver.findElement(run).click();
-    wait.until(ExpectedConditions
-        .textToBePresentInElementLocated(
-            run, "Reset demo"));
-    By discount = By.cssSelector(
-        "#rows > div:nth-child(2) span:last-of-type");
-    Assert.assertEquals(driver.findElement(discount)
-        .getText(), "₹100");
+        "CouponTest.java · TestNG",
+        `@Test(dataProvider = "couponCases")
+public void verifiesPriceAndFeedback(String amount, String code, String message,
+                                     String discount, String total) {
+    page.basket(amount).coupon(code).apply();
+    assertEquals(page.message(), message, "Coupon feedback");
+    assertEquals(page.discount(), discount, "Discount");
+    assertEquals(page.total(), total, "Payable total");
 }`,
       ],
       [
@@ -530,19 +514,20 @@ $("#api-example").onclick = () =>
   showCode(
     "Order verification",
     "One order, two checks",
-    "This Java example checks the selected JSON sample. The SQL shows how I’d compare it with a saved order in a sample PostgreSQL table. Both examples expect the discounted total.",
+    "The REST Assured suite creates an order, then reads it back from a local Java service. This excerpt checks the stored amounts. The SQL is a separate example of how I’d check a PostgreSQL record.",
     [
       [
-        "Java · REST Assured",
-        `given()
-    .baseUri("https://ayanita02.github.io")
-.when()
-    .get("/portfolio.com/qa-portfolio/order-${sampleKey}.json")
-.then()
-    .statusCode(200)
-    .body("order_id", equalTo(42))
-    .body("currency", equalTo("INR"))
-    .body("total", equalTo(900));`,
+        "OrderApiTest.java · REST Assured",
+        `Response stored = given().spec(api).pathParam("id", id)
+        .when().get("/orders/{id}")
+        .then().log().ifValidationFails()
+        .statusCode(200).contentType(ContentType.JSON)
+        .body("order_id", equalTo(id))
+        .body("currency", equalTo("INR"))
+        .extract().response();
+verifyMoney(stored, "subtotal", subtotal);
+verifyMoney(stored, "discount", discount);
+verifyMoney(stored, "total", total);`,
       ],
       [
         "PostgreSQL · Expected result is true",

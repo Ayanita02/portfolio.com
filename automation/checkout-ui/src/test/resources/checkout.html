@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sunday Shop · Coupon checkout</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin:0; background:#e3f1ff; color:#122944; font:16px/1.5 system-ui,sans-serif }
+    main { width:min(92%,430px); margin:7vh auto; background:#fffbf2; padding:2rem;
+           border-radius:14px; box-shadow:0 16px 36px #19385516 }
+    h1 { margin:0; font:2.2rem Georgia,serif }
+    small { font-weight:700; color:#2453be; letter-spacing:.1em }
+    label,button { display:block; font-weight:650; margin-top:1rem }
+    input,button { width:100%; padding:.65rem .85rem; border-radius:8px; font-size:1rem }
+    input { margin-top:.25rem; border:1px solid #8ea0b5 }
+    button { cursor:pointer; color:white; background:#214db4; border:0 }
+    p { margin:.6rem 0 }
+    #message { color:#334e68; min-height:1.5em }
+    .receipt { border-top:2px dashed #b3c6d9; margin-top:1rem; padding-top:.4rem }
+    output { float:right; font-variant-numeric:tabular-nums }
+  </style>
+</head>
+<body>
+<main>
+  <small>CHECKOUT DEMO</small>
+  <h1>Sunday Shop</h1>
+  <p>Use <b>SAVE10</b> for 10% off baskets of ₹1,000 or more. Delivery is free.</p>
+  <form id="checkout">
+    <label for="subtotal">Basket value (₹)</label>
+    <input id="subtotal" type="number" min="0.01" max="1000000" step="0.01" required value="1000">
+    <label for="coupon">Coupon code</label>
+    <input id="coupon" autocomplete="off" placeholder="Enter code">
+    <button id="apply">Apply coupon</button>
+  </form>
+  <p role="status" id="message"></p>
+  <div class="receipt">
+    <p>Discount <output id="discount"></output></p>
+    <p><strong>Amount due <output id="total"></output></strong></p>
+  </div>
+</main>
+<script>
+  const form = document.querySelector("#checkout");
+  const subtotal = document.querySelector("#subtotal");
+  const coupon = document.querySelector("#coupon");
+  const format = paise => "₹" + (paise / 100).toFixed(2);
+  function calculate(apply) {
+    const amount = Math.round(subtotal.valueAsNumber * 100);
+    let discount = 0;
+    let message = "";
+    if (apply) {
+      const code = coupon.value.trim().toUpperCase();
+      if (!code) message = "Enter a coupon code";
+      else if (code !== "SAVE10") message = "Invalid coupon";
+      else if (amount < 100000) message = "Minimum basket is ₹1,000";
+      else {
+        discount = Math.round(amount / 10);
+        message = "Coupon applied";
+      }
+    }
+    document.querySelector("#message").textContent = message;
+    document.querySelector("#discount").textContent = format(discount);
+    document.querySelector("#total").textContent = subtotal.validity.valid ? format(amount - discount) : "—";
+  }
+  form.addEventListener("input", () => calculate(false));
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    calculate(true);
+  });
+  calculate(false);
+</script>
+</body>
+</html>

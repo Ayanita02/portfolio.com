@@ -2273,3 +2273,37 @@ svg.toolLogo {
     font-size: 0.76rem;
   }
 }
+
+/* Links to the runnable Java projects */
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 13px 20px;
+  margin: 24px 0 12px;
+}
+.project-actions .pill {
+  min-height: 44px;
+  padding: 0 19px;
+  gap: 8px;
+  font-size: .94rem;
+}
+.project-actions .next, .project-actions #snippet {
+  font-size: .93rem;
+  margin: 0;
+}
+.project-foot {
+  font-size: .9rem;
+  overflow-wrap: anywhere;
+}
+.project-foot a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 450px) {
+  .project-actions { gap: 12px 14px; }
+  .project-actions .pill { padding: 0 13px; font-size: .86rem; }
+  .project-actions .next, .project-actions #snippet { font-size: .83rem; }
+  .project-foot { font-size: .83rem; }
+}
