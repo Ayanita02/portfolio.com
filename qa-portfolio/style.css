@@ -1394,7 +1394,6 @@ body,
 [data-theme="dark"] .sun path:last-child {
   stroke: #173960;
 }
-[data-theme="dark"] .tools img[data-icon="mysql.svg"],
 [data-theme="dark"] .tools img[data-icon="java.svg"] {
   background: #fffaf0;
   border-radius: 9px;
@@ -2049,4 +2048,228 @@ dialog:has(.cv) form button:hover { background: var(--button); color: var(--btnf
   .cv ul { margin-top:5pt; }
   .cv li { margin-bottom:3pt; break-inside:avoid; }
   .cv dl div {grid-template-columns:105pt 1fr; padding:2pt 0; border:0!important; break-inside:avoid;}
+}
+/* Profile and QA skills */
+.hello p {
+  margin-bottom: 15px;
+}
+.hello strong {
+  color: var(--fg);
+}
+.availability {
+  font-size: 0.93rem;
+  font-weight: 700;
+  color: var(--green);
+  margin-bottom: 26px;
+}
+.tools button svg,
+svg.toolLogo {
+  color: var(--accent);
+}
+.tools button svg {
+  width: 34px;
+  height: 34px;
+  transition: transform 0.32s;
+}
+.tools button:hover svg {
+  transform: translateY(-5px) rotate(-10deg);
+}
+.skill-notes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 34px 7%;
+  padding: 45px 0 55px;
+  border-bottom: 1px solid var(--border);
+}
+.skill-notes h3 {
+  font-size: clamp(1.48rem, 2.2vw, 2.1rem);
+  margin-bottom: 10px;
+}
+.skill-notes p {
+  font-size: 1rem;
+  max-width: 56ch;
+}
+#memory p + p {
+  margin-top: 12px;
+}
+#memory p {
+  font-size: 1rem;
+}
+/* Personal project demos */
+.lab-intro {
+  max-width: 68ch;
+}
+.project-label {
+  font-size: 0.94rem;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 13px;
+}
+.order-bench {
+  border-top: 1px solid var(--stroke);
+  padding-top: 66px;
+  margin-top: 66px;
+}
+.order-bench .chooser {
+  margin-bottom: 0;
+}
+.request {
+  font-weight: 700;
+  color: var(--green);
+  font-family: monospace;
+}
+#sample {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#order-result {
+  color: var(--sub);
+  font-size: 0.93rem;
+}
+#checks > div {
+  display: grid;
+  grid-template-columns: 24% 29% 25% 22%;
+  padding: 12px 8px;
+  align-items: center;
+}
+#checks .picked {
+  background: var(--wash);
+  border-radius: 6px;
+  box-shadow: inset 3px 0 var(--gold);
+}
+#checks .yes {
+  color: var(--green);
+}
+#checks .no {
+  color: var(--r);
+}
+#checks span {
+  overflow-wrap: anywhere;
+}
+#orders .slip {
+  transform: rotate(-1deg);
+}
+#orders .slip:hover,
+#orders .slip:focus-within {
+  transform: rotate(0);
+}
+@media (min-width: 901px) and (max-width: 1200px) {
+  nav {
+    font-size: 0.88rem;
+    gap: 1.35vw;
+  }
+  .bar .brand {
+    font-size: 1.75rem;
+  }
+  .bar .avatar {
+    width: 34px;
+    height: 34px;
+  }
+  .utilities {
+    gap: 10px;
+  }
+  .bar .small {
+    padding-inline: 12px;
+  }
+}
+@media (max-width: 1110px) {
+  .tools button svg {
+    width: 28px;
+    height: 28px;
+  }
+}
+@media (max-width: 900px) {
+  .tools {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .tools h2 {
+    grid-column: 1/-1;
+  }
+  .tools button {
+    justify-self: start;
+  }
+  .availability {
+    font-size: 0.83rem;
+  }
+  .order-bench .chooser button {
+    min-width: 0;
+  }
+  .order-bench .results {
+    font-size: 0.79rem;
+  }
+}
+@media (max-width: 735px) {
+  .availability {
+    margin-bottom: 20px;
+  }
+  .skill-notes {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 32px 0 38px;
+  }
+  .order-bench {
+    margin-top: 45px;
+    padding-top: 42px;
+  }
+  .tools button svg {
+    width: 24px;
+    height: 24px;
+  }
+  .tools {
+    grid-template-columns: 1fr 1.23fr 1fr;
+  }
+  .tools button {
+    gap: 6px;
+  }
+  .order-bench .thead,
+  #checks > div {
+    font-size: clamp(0.74rem, 3.47vw, 1rem);
+  }
+  .order-bench .chooser {
+    margin-top: 17px;
+  }
+  .project-label {
+    font-size: 0.84rem;
+  }
+}
+@media (max-width: 399px) {
+  .tools button svg,
+  .tools img {
+    width: 20px;
+    height: 20px;
+  }
+  .tools {
+    gap: 16px 6px;
+  }
+  .tools button {
+    gap: 4px;
+    font-size: 0.77rem;
+  }
+  #checks > div,
+  .order-bench .thead {
+    font-size: 0.71rem;
+    padding: 12px 4px;
+  }
+  .actions {
+    gap: 14px;
+  }
+  .actions .pill {
+    padding-inline: 13px;
+  }
+}
+@media (max-width: 345px) {
+  .tools {
+    grid-template-columns: 1fr 1fr;
+  }
+  .tools button {
+    font-size: 0.88rem;
+  }
+  .actions {
+    gap: 10px;
+  }
+  .actions .pill,
+  .actions .resume {
+    font-size: 0.76rem;
+  }
 }

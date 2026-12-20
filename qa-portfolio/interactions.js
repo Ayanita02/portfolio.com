@@ -48,38 +48,32 @@ const cases = [
 const skills = {
   jira: [
     "Jira",
-    "I’m practising how to log defects in Jira. This sample board shows the reproduction steps, expected result, actual result and retest for each checkout issue.",
+    "I document defects with steps to reproduce, expected and actual behaviour, severity, priority and evidence. The sample board follows each issue through retesting and closure.",
     "See the board",
     "#work",
   ],
   postman: [
     "Postman",
-    "I’m practising REST API testing in Postman. In the checkout example, I compare the response body with what a shopper sees.",
+    "I use Postman to inspect REST API requests and responses. In this checkout example, a 200 OK response still contains a business logic error.",
     "Try the API example",
     "#work",
   ],
   selenium: [
     "Selenium",
     "I automate repeatable browser checks with Selenium WebDriver and Java in personal projects. The coupon limit is a good candidate for a regression test.",
-    "See a practice snippet",
+    "View the Selenium test",
     "code",
   ],
   java: [
     "Java",
     "I write Selenium tests in Java for personal projects. Here’s a short example of how I’d check the discounted total after the customer applies SAVE10.",
-    "See a practice snippet",
+    "View the Selenium test",
     "code",
   ],
-  python: [
-    "Python",
-    "Before I moved into testing, I used Python to explore sales data. My Diwali sales project is available on GitHub.",
-    "View Python project",
-    "https://github.com/Ayanita02/Python_Diwali_Sales_Analysis",
-  ],
-  mysql: [
-    "MySQL",
-    "I’m practising SQL in MySQL. For a checkout test, I’d compare the saved order total with the amount shown to the customer.",
-    "See a sample query",
+  postgres: [
+    "SQL · PostgreSQL",
+    "I use SQL to check whether saved order details match the checkout. For order #42, I’d look for the correct currency and a ₹900 total after the discount.",
+    "View the order checks",
     "sql",
   ],
   figma: [
@@ -132,7 +126,7 @@ function draw(i = selected, v = 0) {
         "</p></div><div><b>Actual</b><p>" +
         s[3] +
         '</p></div></div><button class="next" data-go="1">Check the API</button>',
-      "<h3>Postman practice</h3><p>Simulated request and response before the fix</p><pre>" +
+      "<h3>Postman example</h3><p>Simulated request and response before the fix</p><pre>" +
         s[4] +
         "\n" +
         s[5] +
@@ -225,29 +219,18 @@ all("[data-tool]").forEach(
         button = link.startsWith("http")
           ? '<a class="pill" href="' + link + '" target="_blank" rel="noopener">' + label + "</a>"
           : '<button class="pill" id="example">' + label + "</button>";
-      open(
-        '<img class="toolLogo" src="' +
-          b.querySelector("img").src +
-          '" alt=""><h2>' +
-          title +
-          "</h2><p>" +
-          desc +
-          "</p>" +
-          button,
-      );
+      const logo = b.querySelector("img, svg").cloneNode(true);
+      logo.setAttribute("class", "toolLogo");
+      open(logo.outerHTML + "<h2>" + title + "</h2><p>" + desc + "</p>" + button);
       if ($("#example"))
         $("#example").onclick = () => {
-          if (link === "#work") jump(0, k === "postman" ? 1 : 0);
-          else if (link === "#process") {
+          if (link === "#work") return jump(0, k === "postman" ? 1 : 0);
+          if (link === "#process") {
             dialog.close();
             $("#process").scrollIntoView();
           } else {
-            let pre = document.createElement("pre");
-            pre.textContent =
-              link === "sql"
-                ? "SELECT order_id, total\nFROM orders\nWHERE order_id = 42;"
-                : 'String total = driver.findElement(\n    By.id("order-total")\n).getText();\nassertEquals("₹900", total);';
-            $("#example").replaceWith(pre);
+            const target = link === "sql" ? $("#api-example") : $("#snippet");
+            target.click();
           }
         };
     }),
@@ -356,8 +339,8 @@ function suiteRows() {
   let fixed = ["fixing", "pass"].includes(phase);
   $("#rows").innerHTML = baskets
     .map((n, i) => {
-      const expected = discount(n),
-        actual = fixed || n > 1000 ? expected : 0,
+      const expected = [0, 100, 100.1][i],
+        actual = (fixed ? n >= 1000 : n > 1000) ? n / 10 : 0,
         ran = i < progress;
       return (
         '<div class="' +
@@ -392,7 +375,7 @@ $("#suite").onclick = async function () {
   if (phase === "pass") {
     phase = "start";
     progress = 0;
-    suiteLabel("Run 3 tests", "Practice simulation");
+    suiteLabel("Run 3 tests", "Coupon boundary checks");
     suiteRows();
     return;
   }
@@ -419,13 +402,158 @@ $("#suite").onclick = async function () {
 all("[data-amount]").forEach((b) => (b.onclick = () => basket(+b.dataset.amount)));
 suiteRows();
 basket(1000);
-$("#snippet").onclick = () => {
-  open(
-    '<div class="script">Automation practice</div><h2>Checking the total</h2><p>This Java example starts with a ₹1,000 basket and SAVE10 already entered. The Selenium test waits for the checkout to update before checking the total with JUnit.</p><pre></pre><p>The browser simulation illustrates the results. This snippet is a learning example.</p>',
-  );
-  $("#inside pre").textContent =
-    'driver.findElement(By.id("apply")).click();\n\nWebDriverWait wait = new WebDriverWait(\n    driver, Duration.ofSeconds(5));\nwait.until(ExpectedConditions\n    .visibilityOfElementLocated(\n        By.id("discount-applied")));\n\nString total = driver.findElement(\n    By.id("order-total")).getText();\nassertEquals("₹900", total);';
+// Browser checks use local sample responses. The code pop-ups show equivalent examples.
+const orderChecks = [
+  ["HTTP", 200],
+  ["Order ID", 42],
+  ["Currency", "INR"],
+  ["Total", 900],
+];
+const orderButton = $("#check-order");
+let sampleKey = "before";
+function renderOrder(actual) {
+  const results = $("#checks");
+  results.replaceChildren();
+  let passed = 0;
+  orderChecks.forEach(([label, expected], i) => {
+    const row = document.createElement("div");
+    const matches = actual && actual[i] === expected;
+    const showValue = (value) =>
+      i === 3 && typeof value === "number" ? money(value) : String(value ?? "Missing");
+    const cells = [
+      label,
+      showValue(expected),
+      actual ? showValue(actual[i]) : "—",
+      actual ? (matches ? "✓ Pass" : "× Fail") : "—",
+    ];
+    cells.forEach((value, k) => {
+      const cell = document.createElement(["b", "span", "span", "strong"][k]);
+      cell.textContent = value;
+      if (k === 3 && actual) cell.className = matches ? "yes" : "no";
+      row.append(cell);
+    });
+    if (actual) row.className = matches ? "tested" : "tested picked";
+    results.append(row);
+    if (matches) passed++;
+  });
+  const failed = orderChecks.length - passed;
+  $("#order-result").textContent = actual
+    ? failed
+      ? passed + " passed · " + failed + " failed"
+      : "4 passed · Total matches checkout."
+    : "4 order checks";
+}
+all("[data-order]").forEach((button) => {
+  button.onclick = () => {
+    sampleKey = button.dataset.order;
+    all("[data-order]").forEach((b) => b.setAttribute("aria-pressed", b === button));
+    const file = "order-" + sampleKey + ".json";
+    $("#sample").href = "qa-portfolio/" + file;
+    $("#sample").textContent = file + " ↗";
+    renderOrder();
+  };
+});
+orderButton.onclick = async () => {
+  const url = $("#sample").href;
+  orderButton.disabled = true;
+  renderOrder();
+  $("#order-result").textContent = "Checking order…";
+  try {
+    const response = await fetch(url, { cache: "no-store" });
+    const body = await response.json();
+    if (url === $("#sample").href)
+      renderOrder([response.status, body.order_id, body.currency, body.total]);
+  } catch {
+    if (url === $("#sample").href)
+      $("#order-result").textContent = "Couldn’t load the sample. Please retry.";
+  } finally {
+    orderButton.disabled = false;
+  }
 };
+renderOrder();
+
+function showCode(kind, heading, explanation, blocks) {
+  open('<div class="script">' + kind + "</div><h2>" + heading + "</h2><p>" + explanation + "</p>");
+  for (const [label, code] of blocks) {
+    const title = document.createElement("h3");
+    title.textContent = label;
+    const pre = document.createElement("pre");
+    pre.textContent = code;
+    inside.append(title, pre);
+  }
+}
+$("#snippet").onclick = () =>
+  showCode(
+    "Browser automation",
+    "Coupon boundary test",
+    "This TestNG example assumes Selenium WebDriver has just opened the coupon demo. It runs the three checks, retests the fix and verifies the discount at the exact threshold.",
+    [
+      [
+        "Java · Selenium WebDriver + TestNG",
+        `@Test
+public void couponAtThreshold() {
+    By run = By.id("suite");
+    By result = By.cssSelector(
+        "#rows > div:nth-child(2) strong");
+    WebDriverWait wait = new WebDriverWait(
+        driver, Duration.ofSeconds(8));
+
+    driver.findElement(run).click();
+    wait.until(ExpectedConditions
+        .textToBePresentInElementLocated(
+            run, "Retest fix"));
+    Assert.assertTrue(driver.findElement(result)
+        .getText().contains("Fail"));
+
+    driver.findElement(run).click();
+    wait.until(ExpectedConditions
+        .textToBePresentInElementLocated(
+            run, "Reset demo"));
+    By discount = By.cssSelector(
+        "#rows > div:nth-child(2) span:last-of-type");
+    Assert.assertEquals(driver.findElement(discount)
+        .getText(), "₹100");
+}`,
+      ],
+      [
+        "Cucumber · Gherkin scenario",
+        `Scenario: Coupon applies at the minimum spend
+  Given the basket contains two ₹500 mugs
+  And delivery is free
+  When I apply the coupon "SAVE10"
+  Then the discount should be ₹100
+  And the amount due should be ₹900`,
+      ],
+    ],
+  );
+$("#api-example").onclick = () =>
+  showCode(
+    "Order verification",
+    "One order, two checks",
+    "This Java example checks the selected JSON sample. The SQL shows how I’d compare it with a saved order in a sample PostgreSQL table. Both examples expect the discounted total.",
+    [
+      [
+        "Java · REST Assured",
+        `given()
+    .baseUri("https://ayanita02.github.io")
+.when()
+    .get("/portfolio.com/qa-portfolio/order-${sampleKey}.json")
+.then()
+    .statusCode(200)
+    .body("order_id", equalTo(42))
+    .body("currency", equalTo("INR"))
+    .body("total", equalTo(900));`,
+      ],
+      [
+        "PostgreSQL · Expected result is true",
+        `SELECT order_id, currency, total,
+       (currency = 'INR' AND total = 900)
+           AS matches_checkout
+FROM orders
+WHERE order_id = 42;`,
+      ],
+    ],
+  );
 
 // Testing stages and expandable QA notes.
 const stageBtns = all(".track button"),
@@ -460,7 +588,7 @@ $("#trace").onclick = () =>
   );
 $("#pipeline").onclick = () => {
   open(
-    '<div class="script">Automation roadmap</div><h2>A sample CI pipeline</h2><p>Here’s how I’d organise checks in continuous integration. Choose a step to explore it.</p><div id="pipes"><button>Build</button><button>API</button><button>Browser</button><button>Report</button></div><p aria-live="polite" id="explain"></p>',
+    '<div class="script">Git &amp; Azure DevOps</div><h2>A sample CI pipeline</h2><p>Here’s how I’d organise checks in continuous integration. Choose a step to explore it.</p><div id="pipes"><button>Build</button><button>API</button><button>Browser</button><button>Report</button></div><p aria-live="polite" id="explain"></p>',
   );
   let pipe = all("#pipes button");
   pipe.forEach(
@@ -468,9 +596,9 @@ $("#pipeline").onclick = () => {
       (b.onclick = () => {
         pipe.forEach((x) => x.setAttribute("aria-pressed", b === x));
         $("#explain").textContent = [
-          "On a Git push, a workflow could build the Java project with Maven and run unit tests for the discount calculation.",
-          "Run a Postman collection against the test environment. Check response status, JSON structure and discount values for each basket.",
-          "Use Selenium WebDriver and a data-driven JUnit test to check that the browser shows the same prices as the API.",
+          "On a Git push, an Azure DevOps pipeline could build the Java project with Maven and run unit tests for the discount calculation.",
+          "Run REST Assured tests against the test environment. Check response status, JSON structure and discount values for each basket.",
+          "Use Selenium WebDriver and a data-driven TestNG test to check that the browser shows the same prices as the API.",
           "Save failures with screenshots and test logs. A failed checkout check should flag the build for review before deployment.",
         ][i];
       }),
@@ -481,9 +609,10 @@ $("#pipeline").onclick = () => {
 // Career timeline and education notes.
 const notes = [
   [
-    "What I did",
-    "I tested checkout, order emails and CRM integrations across 15+ websites. I reported 500+ defects, worked with designers and developers to investigate them and retested fixes across browsers and devices.",
-    "I also led a team of 5–6 and worked directly with clients.",
+    "From design to release",
+    "I tested 15+ websites in an Agile/Scrum team, including online stores, B2B sites and blogs. I turned requirements and Figma designs into test cases, then ran smoke, functional and regression checks across browsers and devices.",
+    "I reported 500+ defects with screenshots or recordings and followed fixes through 5–20 retest rounds per site. For WooCommerce, I checked payments, order status and emails. I also verified HubSpot form mapping and chatbot flows.",
+    "I led a team of 5–6 and shared release risks with developers, designers and clients.",
   ],
   [
     "Where I started",
@@ -495,6 +624,11 @@ const notes = [
     "I completed my BCA at Seacom Engineering College, affiliated with West Bengal University of Technology, in 2024.",
     "My interest in data led me to explore Diwali sales with Python.",
   ],
+  [
+    "Higher secondary",
+    "I completed my higher secondary education at Sankrail Abhoy Charan High School in Howrah in 2021 under the West Bengal Council of Higher Secondary Education (WBCHSE).",
+    "That same year, I started my Bachelor of Computer Applications at Seacom Engineering College.",
+  ],
 ];
 function historyNote(i) {
   all("[data-stop]").forEach((b, j) => b.setAttribute("aria-pressed", i === j));
@@ -502,11 +636,11 @@ function historyNote(i) {
   $("#memory").innerHTML =
     '<div class="show"><div class="script">' +
     t[0] +
-    "</div><p>" +
-    t[1] +
-    "</p><p>" +
-    t[2] +
-    "</p>" +
+    "</div>" +
+    t
+      .slice(1)
+      .map((paragraph) => "<p>" + paragraph + "</p>")
+      .join("") +
     (i === 2
       ? '<a class="next" target="_blank" rel="noopener" href="https://github.com/Ayanita02/Python_Diwali_Sales_Analysis">View Python project</a>'
       : '<button class="next">View my Resume</button>') +
