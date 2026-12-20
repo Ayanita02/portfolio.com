@@ -1948,3 +1948,105 @@ nav.open {
   max-height: calc(100svh - 74px);
   overflow: auto;
 }
+
+/* The resume has a fixed toolbar and its own scroll area. Other dialogs keep their original sizing. */
+dialog:has(.cv) {
+  width: min(94vw, 950px);
+  max-width: 100%;
+  max-height: 92dvh;
+  padding: 0;
+  overflow: hidden;
+  background: var(--card);
+  box-shadow: 0 24px 80px #08162640;
+}
+dialog:has(.cv) form button { top: 15px; right: 19px; z-index: 2; }
+dialog:has(.cv) form button:hover { background: var(--button); color: var(--btnfg); }
+.cv-toolbar {
+  display: flex;
+  height: 70px;
+  padding: 0 78px 0 32px;
+  align-items: center;
+  gap: 22px;
+  background: var(--sky);
+  border-bottom: 1px solid var(--stroke);
+}
+.cv-toolbar strong { margin-right: auto; color: var(--accent); font: 700 28px/1 Caveat, cursive; }
+.cv-toolbar button { font-size: 15px; font-weight: 700; }
+.cv-toolbar button:hover { color: var(--accent); }
+.cv-toolbar .pill { color: var(--btnfg); min-height: 40px; padding: 0 18px; gap: 8px; margin: 0; text-decoration: none; font-size: 15px; }
+.cv-toolbar svg { width: 17px; height: 17px; }
+.cv {
+  max-height: calc(92svh - 70px);
+  max-height: calc(92dvh - 70px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(24px,4vw,52px) clamp(25px,5.2vw,68px) 54px;
+  font-size: 17px;
+  color: var(--sub);
+  scrollbar-color: var(--stroke) transparent;
+}
+.cv:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.cv :is(h2,h4,dt,strong) { color: var(--fg); }
+.cv h2 { font-size: clamp(2.4rem,5vw,3.6rem); margin: 0 0 5px; }
+.cv p,.cv li,.cv dd { font-size: inherit; line-height: 1.6; }
+.cv p.cv-role { color: var(--accent); font-weight: 700; font-size: 1.25rem; }
+.cv-top { border-bottom: 2px solid var(--accent); position: relative; padding-bottom: 21px; }
+.cv-top:after { content: ""; position: absolute; left: 0; bottom: -2px; height: 3px; width: 84px; background: var(--gold); }
+.cv-contact { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 14px; font-size: 1rem; }
+.cv-contact a { text-underline-offset: 4px; overflow-wrap: anywhere; }
+.cv h3 { display: flex; align-items: center; gap: 15px; margin: 32px 0 14px; color: var(--accent); font-size: .95rem; letter-spacing: .08em; text-transform: uppercase; }
+.cv h3:after { content: ""; flex: 1; height: 1px; background: var(--stroke); }
+.cv-entry { display:flex; gap: 12px; justify-content:space-between; align-items:baseline; }
+.cv-entry + .cv-entry { margin-top: 18px; }
+.cv-entry h4 { margin: 0; font-size: 1.17rem; line-height: 1.35; letter-spacing: -.02em; }
+.cv-entry span { font-weight: 700; white-space:nowrap; font-size: .94rem; }
+.cv-entry p { margin-top: 3px; }
+.cv ul { padding-left: 1.18em; margin: 15px 0 0; }
+.cv li { padding-left: 4px; margin-bottom: 10px; }
+.cv li::marker { color: var(--accent); }
+.cv dl,.cv dd { margin: 0; }
+.cv dl div { display: grid; grid-template-columns: 155px 1fr; gap: 12px; padding: 10px 0; }
+.cv dl div:first-child { padding-top: 0; }
+.cv dl div + div { border-top: 1px solid var(--border); }
+.cv dt { font-weight: 700; }
+@media(max-width:660px) {
+  .cv { font-size:16px; padding:25px 20px 32px; }
+  .cv-entry, .cv dl div { display:grid; grid-template-columns:1fr; gap:4px; }
+  .cv-entry span { font-size:.88rem; }
+  .cv-toolbar { padding: 0 70px 0 20px; gap:14px; }
+  .cv-toolbar .pill { font-size:14px; padding:0 13px; }
+  .cv-toolbar strong { font-size:24px; }
+  .cv-contact { gap: 5px 15px; font-size:.94rem; }
+  .cv h3 { font-size:.87rem; letter-spacing:.06em; }
+  .cv-entry h4 { font-size:1.09rem; }
+  dialog:has(.cv) form button { right:14px; }
+}
+@media(max-width:455px) {
+  .cv-toolbar strong { display:none; }
+  .cv-toolbar button { margin-right:auto; }
+  .cv-contact { flex-direction:column; }
+}
+@media print {
+  @page { size: A4; margin: 12mm; }
+  dialog[open]:has(.cv),dialog[open] .cv {
+    --fg:#122944; --sub:#253B52; --accent:#214db4; --stroke:#bdccdc;
+    position: static; inset: auto; display:block; width:100%; max-width:none;
+    padding:0; margin:0; height:auto; max-height:none; overflow:visible;
+    color:var(--sub); background:white; box-shadow:none; border-radius:0; animation:none;
+  }
+  .cv-toolbar,dialog:has(.cv) form { display:none; }
+  .cv { font-size:10pt; }
+  .cv h2 { font-size:24pt; display:inline; }
+  .cv p.cv-role { font-size:13pt; float:right; margin-top:6pt; }
+  .cv-contact { margin-top:5pt; font-size:10pt; flex-direction:row; }
+  .cv-top { padding-bottom: 8pt; }
+  .cv h3 { margin:11pt 0 5pt; font-size:10pt; break-after:avoid; }
+  .cv-entry h4 { font-size:11pt; }
+  .cv-entry span { font-size:10pt; }
+  .cv-entry {display:flex; break-inside:avoid;}
+  .cv-entry + .cv-entry { margin-top:6pt; }
+  .cv p,.cv li,.cv dd { line-height:1.28; }
+  .cv ul { margin-top:5pt; }
+  .cv li { margin-bottom:3pt; break-inside:avoid; }
+  .cv dl div {grid-template-columns:105pt 1fr; padding:2pt 0; border:0!important; break-inside:avoid;}
+}

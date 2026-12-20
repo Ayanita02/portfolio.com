@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Ayanita Malik · Software QA Tester</title>
-    <link rel="stylesheet" href="qa-portfolio/style.css" />
+    <link rel="stylesheet" href="qa-portfolio/style.css?v=resume1" />
     <script>
       try {
         if (localStorage.getItem("ayanitaTheme") === "dark")
@@ -65,7 +65,7 @@
                 <path d="M24 31v2m15-2v2m-11 4q4 5 9 0" />
               </svg>
             </div>
-            <h1>Ayanita Malik</span></h1>
+            <h1>Ayanita Malik</h1>
             <h2>Software QA Tester</h2>
             <p>
               I’m a Software QA Tester from Kolkata, currently developing skills in automation with Selenium and Java.
@@ -422,7 +422,7 @@
               and turning it into a few steps someone else can follow.
             </p>
             <p>
-              These days I’m learning Selenium with Java and practising API checks in Postman. My earlier
+              I use Selenium WebDriver and Java to automate browser tests in personal projects, and I practise API testing with Postman. My earlier
               <a
                 href="https://github.com/Ayanita02/Python_Diwali_Sales_Analysis"
                 target="_blank"
@@ -507,35 +507,60 @@
       <div id="inside"></div>
     </dialog>
 
-    <!-- Printable Resume -->
+    <!-- Public resume. The downloadable copy lives in qa-portfolio. -->
     <template id="resume">
-      <div class="script">Resume</div>
-      <h2 id="dialogtitle">Ayanita Malik<span>.</span></h2>
-      <strong>Software QA Tester · Kolkata, India</strong>
-      <p>ayanitamalik@gmail.com</p>
-      <h3>QA Tester &amp; Website Operations</h3>
-      <p>i-SmokeStack · January 2025 – September 2026</p>
-      <ul>
-        <li>
-          Tested 15+ websites from design review through release, including checkout, orders, emails and
-          CRM integrations.
-        </li>
-        <li>
-          Reported 500+ defects with supporting evidence, severity and priority. Retested fixes across
-          browsers and devices.
-        </li>
-        <li>Led a team of 5–6 and worked directly with designers, developers and clients.</li>
-      </ul>
-      <h3>Skills &amp; tools</h3>
-      <p>
-        Functional, smoke, exploratory and regression testing, test case design, Chrome DevTools, Figma
-        Inspect, WooCommerce and Google Sheets.
-      </p>
-      <p>Currently learning Selenium with Java, Postman and SQL.</p>
-      <h3>Education</h3>
-      <p>BCA · Seacom Engineering College, WBUT · 2024</p>
-      <button class="pill" id="print">Print or save PDF</button>
+      <div class="cv-toolbar">
+        <strong>Resume</strong>
+        <button id="print" type="button">Print</button>
+        <a class="pill" download href="qa-portfolio/Ayanita-Malik-Software-QA-Tester.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></svg>Download PDF</a>
+      </div>
+      <article class="cv" tabindex="0" aria-labelledby="dialogtitle">
+        <div class="cv-top">
+          <h2 id="dialogtitle">Ayanita Malik</h2>
+          <p class="cv-role">Software QA Tester</p>
+          <div class="cv-contact">
+            <span>Kolkata, West Bengal, India</span>
+            <a href="mailto:ayanitamalik@gmail.com">ayanitamalik@gmail.com</a>
+            <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/ayanitamalik">LinkedIn ↗</a>
+          </div>
+        </div>
+        <section>
+          <h3>Professional summary</h3>
+          <p>Software QA tester with nearly two years of experience testing websites and e-commerce applications in an Agile/Scrum team. Tested <strong>15+ websites</strong> and reported <strong>500+ defects</strong>, following issues from discovery through retesting and closure. Built browser tests with Selenium WebDriver and Java in personal projects.</p>
+        </section>
+        <section>
+          <h3>Professional experience</h3>
+          <div class="cv-entry"><div><h4>QA Tester &amp; Website Operations</h4><p>i-SmokeStack · Marketing DoITer</p></div><span>Jan 2025 – Sep 2026</span></div>
+          <ul><li>Reviewed requirements and Figma designs for e-commerce sites, B2B websites and blogs. Turned user flows into test scenarios, test cases and test data.</li>
+<li>Tested WooCommerce purchases end to end, from login and cart updates through coupons, checkout, payment, order confirmation and email notifications.</li>
+<li>Logged defects with steps to reproduce, expected and actual results, screenshots or videos, severity and priority. Tracked fixes through 5–20 retest rounds per site.</li>
+<li>Ran smoke and regression tests before release. Used Chrome DevTools, ResponsiveApp and real devices to test across browsers on Windows, macOS, Android and iOS.</li>
+<li>Verified order records, status changes and email triggers in WooCommerce admin and cPanel. Checked that form submissions reached the correct HubSpot fields and tested chatbot flows.</li>
+<li>Led a team of 5–6 and shared test progress, open defects and release risks with developers, designers and clients in daily syncs and status reports.</li>
+<li>Managed technical SEO, 60+ WordPress pages, 25+ email campaigns and social media for five clients.</li></ul>
+        </section>
+        <section>
+          <h3>Core skills</h3>
+          <dl><div><dt>Manual testing</dt><dd>Functional, regression, smoke, exploratory, end-to-end, cross-browser and responsive testing</dd></div>
+<div><dt>QA process</dt><dd>SDLC, STLC, Agile/Scrum, test design, test data and defect life cycle</dd></div>
+<div><dt>Automation</dt><dd>Java, Selenium WebDriver, TestNG, Cucumber (BDD), Maven, hybrid frameworks</dd></div>
+<div><dt>API and database</dt><dd>REST Assured, Postman, SQL and PostgreSQL</dd></div>
+<div><dt>Tools</dt><dd>Jira, Azure DevOps, Git, Chrome DevTools, Figma and WooCommerce</dd></div></dl>
+        </section>
+        <section>
+          <h3>Education</h3>
+          <div class="cv-entry"><div><h4>Bachelor of Computer Applications (BCA)</h4><p>Seacom Engineering College, WBUT, Kolkata</p></div><span>2021 – 2024</span></div>
+<div class="cv-entry"><div><h4>Higher Secondary (WBCHSE)</h4><p>Sankrail Abhoy Charan High School, Howrah</p></div><span>2019 – 2021</span></div>
+        </section>
+        <section>
+          <h3>Additional information</h3>
+          <dl>
+            <div><dt>Languages</dt><dd>English (professional), Bengali (native), Hindi (conversational)</dd></div>
+            <div><dt>Availability</dt><dd>Open to full-time QA roles in Kolkata, remote or hybrid.</dd></div>
+          </dl>
+        </section>
+      </article>
     </template>
-    <script src="qa-portfolio/interactions.js"></script>
+    <script src="qa-portfolio/interactions.js?v=resume1"></script>
   </body>
 </html>

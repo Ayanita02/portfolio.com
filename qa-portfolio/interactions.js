@@ -60,13 +60,13 @@ const skills = {
   ],
   selenium: [
     "Selenium",
-    "I’m learning to automate repeatable browser checks with Selenium WebDriver and Java. The coupon limit is a good candidate for a regression test.",
+    "I automate repeatable browser checks with Selenium WebDriver and Java in personal projects. The coupon limit is a good candidate for a regression test.",
     "See a practice snippet",
     "code",
   ],
   java: [
     "Java",
-    "I’m learning Java for Selenium. Here’s a short example of how I’d check the discounted total after the customer applies SAVE10.",
+    "I write Selenium tests in Java for personal projects. Here’s a short example of how I’d check the discounted total after the customer applies SAVE10.",
     "See a practice snippet",
     "code",
   ],
@@ -509,7 +509,7 @@ function historyNote(i) {
     "</p>" +
     (i === 2
       ? '<a class="next" target="_blank" rel="noopener" href="https://github.com/Ayanita02/Python_Diwali_Sales_Analysis">View Python project</a>'
-      : '<button class="next">View my résumé</button>') +
+      : '<button class="next">View my Resume</button>') +
     "</div>";
   if (i !== 2) $("#memory button").onclick = () => $(".openResume").click();
 }
