@@ -1,6 +1,6 @@
-# Ayanita Malik · Software QA Tester
+# Ayanita Malik · Software Test Engineer
 
-[Interactive portfolio](https://ayanita02.github.io/portfolio.com/) · [Résumé (PDF)](https://ayanita02.github.io/portfolio.com/qa-portfolio/Ayanita-Malik-Software-QA-Tester.pdf) · [LinkedIn](https://www.linkedin.com/in/ayanitamalik)
+[Interactive portfolio](https://ayanita02.github.io/portfolio.com/) · [Résumé (PDF)](https://ayanita02.github.io/portfolio.com/qa-portfolio/Ayanita-Malik-Software-Test-Engineer.pdf) · [LinkedIn](https://www.linkedin.com/in/ayanitamalik)
 
 I’ve tested 15+ websites and reported 500+ defects. These two personal automation projects follow a shopper’s order from the first coupon check to the saved total.
 
