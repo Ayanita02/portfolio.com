@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Ayanita Malik</title>
+  <style>
+    .mug {fill:#1049c3}
+    @media (prefers-color-scheme:dark) { .mug {fill:#467cff} }
+  </style>
+  <path class="mug" fill-rule="evenodd" d="M1 23Q1 20 20 19L22 22H32L34 19Q49 19 49 23L48 27C69 20 68 52 45 52Q43 62 24 62C4 62 1 54 1 23ZM48 33L46 46C57 45 61 28 48 33Z"/>
+  <ellipse cx="25" cy="23" rx="21" ry="2.5" fill="#fffbf2"/>
+  <path d="M10 54L25 31Q29 27 30 33L33 50Q34 54 37 52M11 45L30 44" fill="none" stroke="#fffbf2" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path fill="#ffaf00" d="M13 15Q16 5 26 12Q39 -2 49 3Q41 4 29 21Q26 25 23 20Q19 13 13 15Z"/>
+</svg>
