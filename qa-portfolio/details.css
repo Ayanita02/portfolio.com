@@ -227,7 +227,7 @@
   transition:transform .23s ease;
 }
 .bench .chooser button:is(:hover,:focus-visible,[aria-pressed=true]),
-dialog #pipes button:is(:hover,:focus-visible,[aria-pressed=true]) {color:var(--button);}
+dialog #pipes button:is(:hover,:focus-visible,[aria-pressed=true]) {color:var(--button); background:transparent;}
 .bench .chooser button:hover::before {border-color:currentColor;}
 .bench .chooser button[aria-pressed=true]::after,
 dialog #pipes button[aria-pressed=true]::after {transform:scaleX(1);}
@@ -242,4 +242,15 @@ dialog #pipes button[aria-pressed=true]::after {transform:scaleX(1);}
 }
 @media(max-width:360px) {
   dialog #pipes button {font-size:.78rem; padding-inline:3px;}
+}
+
+@media (min-width: 736px) and (max-width: 900px) {
+  .board { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0 10px; }
+  .board .boardTitle, .board .project { grid-column: 1 / -1; }
+  .board .ticket { width:100%; }
+  .board .ticket + .ticket { margin-top: 0; }
+}
+@media (max-width: 1024px) {
+  .tabs button, .next, .cv-toolbar button, .cv-toolbar a.pill { min-height:44px; }
+  .ticket, .lineup button { min-height:44px; }
 }

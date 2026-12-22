@@ -33,7 +33,7 @@ header .pill, .actions .pill {
 .actions .resume:is(:hover, :focus-visible) { text-shadow: 0 0 12px rgb(var(--shine) / .4); }
 .note { white-space: nowrap; }
 .note svg { pointer-events: none; }
-.pin {
+.pin-dot {
   --ping: 248 65 37;
   --beat: 0s;
   animation: none;
@@ -41,16 +41,9 @@ header .pill, .actions .pill {
   box-shadow: 0 0 0 2px rgb(var(--ping) / .32), 0 0 10px 2px rgb(var(--ping) / .55);
   touch-action: manipulation;
 }
-.pin[data-bug="1"] { --beat: 1s; }
-.pin[data-bug="2"] { --beat: 2s; }
-.pin::after {
-  inset: 50% auto auto 50%;
-  width: max(32px, 145%);
-  height: max(32px, 145%);
-  transform: translate(-50%,-50%);
-  border-radius: 50%;
-}
-.pin::before {
+.pin[data-bug="1"] .pin-dot { --beat: 1s; }
+.pin[data-bug="2"] .pin-dot { --beat: 2s; }
+.pin-dot::before {
   content: "";
   position: absolute;
   inset: -3px;
@@ -59,12 +52,12 @@ header .pill, .actions .pill {
   opacity: 0;
   pointer-events: none;
 }
-.pin.seen {
+.pin.seen .pin-dot {
   --ping: 17 146 105;
   background: #087250;
   box-shadow: 0 0 0 2px rgb(var(--ping) / .3), 0 0 8px rgb(var(--ping) / .4);
 }
-.pin.seen::before {
+.pin.seen .pin-dot::before {
   content: "✓";
   font: bold max(9px, 1.75cqw)/1 "DM Sans", sans-serif;
   width: 62%;
@@ -76,15 +69,14 @@ header .pill, .actions .pill {
   place-items: center;
   opacity: 1;
 }
-.pin:is(:hover,:focus-visible) {
+.pin:is(:hover,:focus-visible) .pin-dot {
   transform: scale(1.19);
   box-shadow: 0 0 0 4px rgb(var(--ping) / .32), 0 0 16px 3px rgb(var(--ping) / .7);
   z-index: 4;
 }
-.pin:active { transform: scale(.94); }
-@media (max-width: 735px) {
-  .pin { border-width: 1.5px; }
-  .pin::after { width: max(29px, 143%); height: max(29px, 143%); }
+.pin:active .pin-dot { transform: scale(.94); }
+@media (max-width: 1024px) {
+  .pin-dot { border-width: 1.5px; }
 }
 @keyframes glow {
   0%,100% { opacity: .22; }
@@ -135,9 +127,9 @@ header .pill, .actions .pill {
 @media screen and (prefers-reduced-motion: no-preference) {
   .actions .pill::before { animation: glow 3.2s ease-in-out infinite; }
   .pill:is(:hover,:focus-visible):not(:disabled)::after { animation: glint .72s ease-out; }
-  .pin:not(.seen):not(:hover):not(:focus-visible) { animation: nudge 3s ease-in-out var(--beat) infinite; }
-  .pin:not(.seen)::before { animation: ping 3s ease-out var(--beat) infinite; }
-  body:has(dialog[open]) .pin, body:has(dialog[open]) .pin::before, body:has(dialog[open]) .actions .pill::before { animation-play-state: paused; }
+  .pin:not(.seen):not(:hover):not(:focus-visible) .pin-dot { animation: nudge 3s ease-in-out var(--beat) infinite; }
+  .pin:not(.seen) .pin-dot::before { animation: ping 3s ease-out var(--beat) infinite; }
+  body:has(dialog[open]) .pin-dot, body:has(dialog[open]) .pin-dot::before, body:has(dialog[open]) .actions .pill::before { animation-play-state: paused; }
   .note svg path { stroke-dasharray: 1; animation: sketch .9s .6s ease-in-out backwards; }
   .enter { animation: arrive var(--span,.72s) cubic-bezier(.17,.78,.23,1) var(--lag,0ms) backwards; }
   .hello > * { --rise: 15px; --span: .59s; }
@@ -154,5 +146,19 @@ header .pill, .actions .pill {
   .lineup.enter-line::before { transform-origin: top; animation: trace 1.05s ease-out; }
   .flight.enter .plane { transform-box: fill-box; transform-origin: center; animation: soar 1.35s ease-in-out backwards; }
   .flight.enter { --span: .55s; --rise: 12px; }
-  .enter:focus-within { animation: none; }
+  .enter:has(:focus-visible), .enter:focus-visible { animation: none; }
+}
+
+/* Animate the appearance of controls without shifting their tap areas during a scroll. */
+@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+@media screen and (prefers-reduced-motion: no-preference) and (max-width: 1110px),
+       screen and (prefers-reduced-motion: no-preference) and (any-pointer: coarse) {
+  .enter:is(button, a, details), .enter:has(button, a, summary) {
+    animation-name: appear;
+    animation-duration: .42s;
+  }
+  #panel.show, #memory .show, dialog[open], .stages details[open] .next {
+    animation-name: appear;
+    animation-duration: .22s;
+  }
 }

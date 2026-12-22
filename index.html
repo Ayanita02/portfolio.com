@@ -9,9 +9,9 @@
     <link rel="icon" type="image/png" sizes="32x32" href="qa-portfolio/images/favicon-32.png" />
     <link rel="icon" type="image/svg+xml" sizes="any" href="qa-portfolio/images/favicon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="qa-portfolio/images/apple-touch-icon.png" />
-    <link rel="stylesheet" href="qa-portfolio/style.css?v=coffee1" />
-    <link rel="stylesheet" href="qa-portfolio/motion.css" />
-    <link rel="stylesheet" href="qa-portfolio/details.css" />
+    <link rel="stylesheet" href="qa-portfolio/style.css?v=touch1" />
+    <link rel="stylesheet" href="qa-portfolio/motion.css?v=touch1" />
+    <link rel="stylesheet" href="qa-portfolio/details.css?v=touch1" />
     <script>
       try {
         if (localStorage.getItem("ayanitaTheme") === "dark")
@@ -27,7 +27,7 @@
           <img class="brand-logo" src="qa-portfolio/images/coffee-break.svg" width="52" height="52" alt="" />
           <span>Ayanita</span>
         </a>
-        <nav>
+        <nav id="main-nav">
           <a class="current" href="#home">Home</a>
           <a href="#skills">Skills</a>
           <a href="#work">Bug reports</a>
@@ -50,7 +50,7 @@
             </span>
           </button>
           <a href="#contact" class="pill small">Let’s talk</a>
-          <button id="menu" aria-expanded="false" aria-label="Navigation menu">
+          <button id="menu" aria-controls="main-nav" aria-expanded="false" aria-label="Navigation menu">
             <svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18" /></svg>
           </button>
         </div>
@@ -134,7 +134,7 @@
                 <div class="coupon">
                   <b>SAVE10</b>
                   <span>Invalid coupon</span>
-                  <button class="pin" data-bug="0" aria-label="Inspect the rejected coupon">1</button>
+                  <button class="pin" data-bug="0" aria-label="Inspect the rejected coupon"><span class="pin-dot" aria-hidden="true">1</span></button>
                 </div>
                 <div class="sum">
                   <div>
@@ -144,12 +144,12 @@
                   <div>
                     <b>Total</b>
                     <b>₹1,050</b>
-                    <button class="pin" data-bug="1" aria-label="Inspect the total">2</button>
+                    <button class="pin" data-bug="1" aria-label="Inspect the total"><span class="pin-dot" aria-hidden="true">2</span></button>
                   </div>
                 </div>
                 <div class="pay">
                   Pay ₹1,000
-                  <button class="pin" data-bug="2" aria-label="Inspect the payment amount">3</button>
+                  <button class="pin" data-bug="2" aria-label="Inspect the payment amount"><span class="pin-dot" aria-hidden="true">3</span></button>
                 </div>
               </div>
             </div>
@@ -649,7 +649,7 @@
         </section>
       </article>
     </template>
-    <script src="qa-portfolio/interactions.js?v=motion4"></script>
+    <script src="qa-portfolio/interactions.js?v=touch1"></script>
     <script src="qa-portfolio/motion.js"></script>
     <script src="qa-portfolio/carousel.js"></script>
   </body>

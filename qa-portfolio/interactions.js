@@ -170,11 +170,21 @@ function open(content) {
   dialog.scrollTop = 0;
   dialog.setAttribute("aria-label", inside.querySelector("h2").textContent);
 }
+// A shorter response can move the new heading above a sticky header.
+// Measure the live header, including when the device has just rotated.
+function revealIssue(focusTab = false) {
+  const tabs = $(".tabs");
+  if (focusTab) $(".tabs .chosen").focus({ preventScroll: true });
+  const top = tabs.getBoundingClientRect().top;
+  const safe = $("header").getBoundingClientRect().bottom + 12;
+  if (top < safe || top > Math.max(safe, innerHeight * .42)) {
+    window.scrollBy({ top: top - safe, behavior: "instant" });
+  }
+}
 function jump(i, v) {
   draw(i, v);
   dialog.close();
-  $(".workspace").scrollIntoView({ block: "start" });
-  $(".tabs .chosen").focus({ preventScroll: true });
+  revealIssue(true);
 }
 all(".pin").forEach(
   (b, i) =>
@@ -196,19 +206,26 @@ all(".pin").forEach(
       $("#issue").onclick = () => jump(i, 0);
     }),
 );
-all(".ticket").forEach((b, i) => (b.onclick = () => draw(i, 0)));
-all(".tabs button").forEach((b, v) => (b.onclick = () => draw(selected, v)));
+all(".ticket").forEach((b, i) => (b.onclick = () => {
+  draw(i, 0);
+  revealIssue();
+}));
+all(".tabs button").forEach((b, v) => (b.onclick = () => {
+  draw(selected, v);
+  revealIssue();
+}));
 $("#panel").onclick = (e) => {
   let b = e.target.closest("button");
   if (!b) return;
   if (b.dataset.go) {
     draw(selected, +b.dataset.go);
-    $(".tabs .chosen").focus({ preventScroll: true });
+    revealIssue(true);
     return;
   }
   if (b.id === "reset") {
     done[selected] = false;
     draw(selected, 0);
+    revealIssue(true);
   }
   if (b.id === "run") {
     b.disabled = true;
@@ -217,7 +234,12 @@ $("#panel").onclick = (e) => {
     setTimeout(
       () => {
         done[i] = true;
-        draw(selected, view);
+        if (i === selected) {
+          const visible = b.isConnected && b.getBoundingClientRect().bottom > 0 &&
+            b.getBoundingClientRect().top < innerHeight && !dialog.open;
+          draw(selected, view);
+          if (visible) revealIssue(true);
+        }
       },
       reduce.matches ? 0 : 650,
     );
