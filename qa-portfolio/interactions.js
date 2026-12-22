@@ -46,6 +46,18 @@ const cases = [
 
 // Toolkit pop-up content and links.
 const skills = {
+  mysql: [
+    "MySQL",
+    "For a database check, I’d look up the saved order by ID and compare the amount with the checkout total. For this example, order #42 should show ₹900 after the discount.",
+    "See the order checks",
+    "sql",
+  ],
+  azure: [
+    "Azure DevOps",
+    "Where would these tests fit into a release? This sample pipeline shows how I’d run API and browser tests after a code change and share failures with the team.",
+    "Explore the pipeline",
+    "pipeline",
+  ],
   jira: [
     "Jira",
     "I document defects with steps to reproduce, expected and actual behaviour, severity, priority and evidence. The sample board follows each issue through retesting and closure.",
@@ -125,7 +137,7 @@ function draw(i = selected, v = 0) {
         s[2] +
         "</p></div><div><b>Actual</b><p>" +
         s[3] +
-        '</p></div></div><button class="next" data-go="1">Check the API</button>',
+        '</p></div></div><button class="pill" data-go="1">Check the API</button>',
       "<h3>Postman example</h3><p>Simulated request and response before the fix</p><pre>" +
         s[4] +
         "\n" +
@@ -136,7 +148,7 @@ function draw(i = selected, v = 0) {
         s[7] +
         "</pre><p>" +
         s[8] +
-        '</p><button class="next" data-go="2">Review the fix</button>',
+        '</p><button class="pill" data-go="2">Review the fix</button>',
       "<h3>" +
         (ok ? "Retest passed" : "Retest the fix") +
         "</h3><p>" +
@@ -229,7 +241,7 @@ all("[data-tool]").forEach(
             dialog.close();
             $("#process").scrollIntoView();
           } else {
-            const target = link === "sql" ? $("#api-example") : $("#snippet");
+            const target = link === "pipeline" ? $("#pipeline") : link === "sql" ? $("#api-example") : $("#snippet");
             target.click();
           }
         };
@@ -296,19 +308,6 @@ function scrollPage() {
 }
 addEventListener("scroll", scrollPage, { passive: true });
 scrollPage();
-let watch = new IntersectionObserver((items) =>
-  items.forEach((e) => {
-    if (e.isIntersecting) {
-      e.target.classList.remove("wait");
-      watch.unobserve(e.target);
-    }
-  }),
-);
-all(".reveal").forEach((e) => {
-  if (e.getBoundingClientRect().top > innerHeight) e.classList.add("wait");
-  watch.observe(e);
-});
-
 // Local simulation only. The original discount check uses > and the fix uses >=.
 const baskets = [999, 1000, 1001];
 const money = (n) =>
@@ -627,8 +626,8 @@ function historyNote(i) {
       .map((paragraph) => "<p>" + paragraph + "</p>")
       .join("") +
     (i === 2
-      ? '<a class="next" target="_blank" rel="noopener" href="https://github.com/Ayanita02/Python_Diwali_Sales_Analysis">View Python project</a>'
-      : '<button class="next">View my Resume</button>') +
+      ? '<a class="pill" target="_blank" rel="noopener" href="https://github.com/Ayanita02/Python_Diwali_Sales_Analysis">View Python project</a>'
+      : '<button class="pill">View my Resume</button>') +
     "</div>";
   if (i !== 2) $("#memory button").onclick = () => $(".openResume").click();
 }

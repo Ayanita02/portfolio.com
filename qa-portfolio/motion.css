@@ -1,0 +1,158 @@
+/* Motion draft · use the current ink, paper, and accent colours */
+:root { --shine: 35 100 240; --halo: 32 91 226; }
+[data-theme="dark"] { --shine: 255 201 86; --halo: 255 184 52; }
+.pill {
+  position: relative;
+  box-shadow: 0 5px 14px -5px rgb(var(--halo) / .44);
+}
+header .pill, .actions .pill {
+  box-shadow: 0 6px 15px -6px rgb(var(--halo) / .56), 0 0 19px rgb(var(--shine) / .2);
+}
+.actions .pill::before, .pill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.actions .pill::before {
+  box-shadow: 0 0 0 4px rgb(var(--shine) / .1), 0 0 24px 6px rgb(var(--shine) / .4);
+  opacity: .55;
+}
+.pill::after {
+  background: linear-gradient(115deg, transparent 30%, #ffffff55 47%, transparent 61%) -130px center / 115px 100% no-repeat;
+}
+.pill:is(:hover, :focus-visible):not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 0 0 4px rgb(var(--shine) / .13), 0 0 27px 4px rgb(var(--shine) / .36), 0 8px 15px -8px rgb(var(--halo) / .55);
+}
+.pill:active:not(:disabled) { transform: translateY(0) scale(.98); }
+.pill:disabled { cursor: progress; transform: none; }
+.actions .resume svg { transition: transform .3s ease; }
+.actions .resume:is(:hover, :focus-visible) svg { transform: translateY(-3px) rotate(-9deg); }
+.actions .resume:is(:hover, :focus-visible) { text-shadow: 0 0 12px rgb(var(--shine) / .4); }
+.note { white-space: nowrap; }
+.note svg { pointer-events: none; }
+.pin {
+  --ping: 248 65 37;
+  --beat: 0s;
+  animation: none;
+  background: #d73427;
+  box-shadow: 0 0 0 2px rgb(var(--ping) / .32), 0 0 10px 2px rgb(var(--ping) / .55);
+  touch-action: manipulation;
+}
+.pin[data-bug="1"] { --beat: 1s; }
+.pin[data-bug="2"] { --beat: 2s; }
+.pin::after {
+  inset: 50% auto auto 50%;
+  width: max(32px, 145%);
+  height: max(32px, 145%);
+  transform: translate(-50%,-50%);
+  border-radius: 50%;
+}
+.pin::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 2px solid rgb(var(--ping));
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+.pin.seen {
+  --ping: 17 146 105;
+  background: #087250;
+  box-shadow: 0 0 0 2px rgb(var(--ping) / .3), 0 0 8px rgb(var(--ping) / .4);
+}
+.pin.seen::before {
+  content: "✓";
+  font: bold max(9px, 1.75cqw)/1 "DM Sans", sans-serif;
+  width: 62%;
+  height: 62%;
+  inset: -37% -36% auto auto;
+  background: #087250;
+  border: 1px solid white;
+  display: grid;
+  place-items: center;
+  opacity: 1;
+}
+.pin:is(:hover,:focus-visible) {
+  transform: scale(1.19);
+  box-shadow: 0 0 0 4px rgb(var(--ping) / .32), 0 0 16px 3px rgb(var(--ping) / .7);
+  z-index: 4;
+}
+.pin:active { transform: scale(.94); }
+@media (max-width: 735px) {
+  .pin { border-width: 1.5px; }
+  .pin::after { width: max(29px, 143%); height: max(29px, 143%); }
+}
+@keyframes glow {
+  0%,100% { opacity: .22; }
+  50% { opacity: .95; }
+}
+@keyframes glint { to { background-position: calc(100% + 120px) center; } }
+@keyframes ping {
+  0% { opacity: .98; transform: scale(.85); }
+  43%, 100% { opacity: 0; transform: scale(2.05); }
+}
+@keyframes nudge {
+  0%,32%,100% { scale: 1; }
+  11% { scale: 1.15; }
+}
+@keyframes sketch {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes arrive {
+  from { opacity: 0; translate: var(--dx,0) var(--rise,29px); rotate: var(--tilt,0deg); scale: var(--zoom,1); }
+  to { opacity: 1; translate: 0 0; rotate: 0deg; scale: 1; }
+}
+@keyframes land {
+  0% { opacity: 0; translate: 0 22px; scale: .8; }
+  65% { opacity: 1; translate: 0 -4px; scale: 1.04; }
+  100% { opacity: 1; translate: 0; scale: 1; }
+}
+@keyframes drawInk { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes trace { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes soar {
+  0% { translate: -125px 68px; rotate: 14deg; opacity: 0; }
+  55% { translate: -42px 46px; rotate: -11deg; opacity: 1; }
+  100% { translate: 0 0; rotate: 0deg; opacity: 1; }
+}
+.ink-word { position: relative; display: inline-block; }
+.ink-word::after {
+  content: "";
+  position: absolute;
+  bottom: -.16em;
+  height: .18em;
+  left: 1%;
+  width: 98%;
+  background: var(--gold);
+  clip-path: polygon(0 54%, 12% 32%, 42% 8%, 68% 7%, 88% 20%, 100% 49%, 70% 41%, 27% 68%, 6% 91%, 1% 83%);
+  transform-origin: left;
+  pointer-events: none;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .actions .pill::before { animation: glow 3.2s ease-in-out infinite; }
+  .pill:is(:hover,:focus-visible):not(:disabled)::after { animation: glint .72s ease-out; }
+  .pin:not(.seen):not(:hover):not(:focus-visible) { animation: nudge 3s ease-in-out var(--beat) infinite; }
+  .pin:not(.seen)::before { animation: ping 3s ease-out var(--beat) infinite; }
+  body:has(dialog[open]) .pin, body:has(dialog[open]) .pin::before, body:has(dialog[open]) .actions .pill::before { animation-play-state: paused; }
+  .note svg path { stroke-dasharray: 1; animation: sketch .9s .6s ease-in-out backwards; }
+  .enter { animation: arrive var(--span,.72s) cubic-bezier(.17,.78,.23,1) var(--lag,0ms) backwards; }
+  .hello > * { --rise: 15px; --span: .59s; }
+  .scene { --rise: 20px; --zoom: .97; --span: .9s; }
+  .tools .enter, .track .enter { animation-name: land; animation-duration: .53s; }
+  .skill-notes > div { --rise: 34px; }
+  .chapter h2.enter .ink-word::after { animation: drawInk .68s .26s cubic-bezier(.3,.6,.25,1) backwards; }
+  .chapter .script { --dx: -16px; --rise: 6px; --tilt: -3deg; }
+  .ticket, .lineup button { --dx: -17px; --rise: 10px; }
+  .workspace .detail { --rise: 23px; }
+  .bench .slip, #memory { --tilt: 3deg; --rise: 40px; --zoom: .96; --span: .85s; }
+  #orders .slip { --tilt: -3deg; }
+  .bio figure { --tilt: -6deg; --zoom: .93; --span: .95s; }
+  .lineup.enter-line::before { transform-origin: top; animation: trace 1.05s ease-out; }
+  .flight.enter .plane { transform-box: fill-box; transform-origin: center; animation: soar 1.35s ease-in-out backwards; }
+  .flight.enter { --span: .55s; --rise: 12px; }
+  .enter:focus-within { animation: none; }
+}

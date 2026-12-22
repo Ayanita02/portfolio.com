@@ -10,6 +10,8 @@
     <link rel="icon" type="image/svg+xml" sizes="any" href="qa-portfolio/images/favicon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="qa-portfolio/images/apple-touch-icon.png" />
     <link rel="stylesheet" href="qa-portfolio/style.css?v=coffee1" />
+    <link rel="stylesheet" href="qa-portfolio/motion.css" />
+    <link rel="stylesheet" href="qa-portfolio/details.css" />
     <script>
       try {
         if (localStorage.getItem("ayanitaTheme") === "dark")
@@ -23,7 +25,7 @@
       <div class="wide bar">
         <a class="brand" href="#home" aria-label="Ayanita Malik · Home">
           <img class="brand-logo" src="qa-portfolio/images/coffee-break.svg" width="52" height="52" alt="" />
-          Ayanita
+          <span>Ayanita</span>
         </a>
         <nav>
           <a class="current" href="#home">Home</a>
@@ -91,19 +93,23 @@
           </div>
           <div class="scene">
             <div class="note">
-              Can you spot the bugs?
+              <span id="bug-count" aria-live="polite">Tap a number to inspect</span>
               <svg viewBox="0 0 90 48" aria-hidden="true">
-                <path d="M3 4Q42 0 51 23C62 52 20 29 40 21Q60 11 83 42m-15-4 16 5-1-16" />
+                <path pathLength="1" d="M3 4Q42 0 51 23C62 52 20 29 40 21Q60 11 83 42m-15-4 16 5-1-16" />
               </svg>
             </div>
-            <img
-              class="desk"
-              data-icon="desk.png"
-              src="qa-portfolio/images/desk.png"
-              alt="A watercolour sketch of a blue laptop, a mug of coffee, a notebook and a leafy plant"
-              width="1536"
-              height="1024"
-            />
+            <div class="desk" role="img" aria-label="A blue laptop beside a steaming Avengers coffee mug, notebook and leafy plant">
+              <div class="stationary"></div>
+              <div class="foliage leaf-a"></div>
+              <div class="foliage leaf-b"></div>
+              <div class="foliage leaf-c"></div>
+              <svg class="steam" viewBox="0 0 1536 1024" aria-hidden="true">
+                <path pathLength="100" d="M114 723 C129 678 54 670 97 620 S125 565 102 541"/>
+                <path pathLength="100" d="M148 723 C173 683 90 666 138 611 Q171 573 144 536"/>
+                <path pathLength="100" d="M181 724 C211 681 136 656 169 624 Q200 593 177 571"/>
+              </svg>
+              <img alt="" class="coffee-cup" src="qa-portfolio/images/avengers-mug.webp" />
+            </div>
             <div class="screen">
               <div class="browser">
                 <i></i>
@@ -117,9 +123,9 @@
                   <span>Checkout</span>
                 </div>
                 <div class="product">
-                  <div class="mug"><div>✿</div></div>
+                  <div class="mug" aria-hidden="true"><img alt="" class="mini-cup" /></div>
                   <div>
-                    <b>Daisy mug</b>
+                    <b>Avengers mug</b>
                     <small>₹500 each</small>
                   </div>
                   <span class="qty">−　2　＋</span>
@@ -159,7 +165,9 @@
       <!-- Interactive toolkit and skill examples -->
       <section id="skills" class="toolbox" aria-label="Explore my toolkit">
         <div class="wide tools">
-          <h2>My QA toolkit</h2>
+          <h2 id="tools-title">My QA toolkit</h2>
+          <div class="tool-window" role="group" aria-labelledby="tools-title">
+            <div class="tool-row"><div class="tools-set">
           <button data-tool="jira">
             <img data-icon="jira.svg" src="qa-portfolio/images/jira.svg" alt="" />
             Jira
@@ -183,10 +191,23 @@
             </svg>
             PostgreSQL
           </button>
+          <button data-tool="mysql">
+            <img data-icon="mysql.svg" src="qa-portfolio/images/mysql.svg" alt="" />
+            MySQL
+          </button>
+          <button data-tool="azure">
+            <svg viewBox="0 0 32 32" aria-hidden="true" style="stroke:none;fill:#1688de">
+              <path d="M2 10 10 5v5L22 2l8 4v20l-8 4-12-8v4l-8-4zm5 3v7h6l9 6V7l-9 6z" fill-rule="evenodd"/>
+              <path d="M22 2l8 4v20l-8 4z" fill="#0872c9"/>
+            </svg>
+            Azure DevOps
+          </button>
           <button data-tool="figma">
             <img data-icon="figma.svg" src="qa-portfolio/images/figma.svg" alt="" />
             Figma
           </button>
+            </div></div>
+          </div>
         </div>
         <div class="wide skill-notes">
           <div>
@@ -213,7 +234,7 @@
         <div class="wide chapter">
           <div class="lead reveal">
             <div class="script">From my QA notebook</div>
-            <h2>One checkout, three bugs.</h2>
+            <h2>One checkout, <span class="ink-word">three bugs.</span></h2>
             <p>
               This sample project follows the mug order on my laptop. Choose an issue to see how I’d
               document it, compare the API response and check the fix.
@@ -262,7 +283,7 @@
                     <p>“Invalid coupon” appears. No discount is applied.</p>
                   </div>
                 </div>
-                <button class="next" data-go="1">Check the API</button>
+                <button class="pill" data-go="1">Check the API</button>
               </div>
             </div>
           </div>
@@ -273,7 +294,7 @@
       <section id="lab">
         <div class="wide chapter reveal">
           <div class="script">Personal projects</div>
-          <h2>Checkout automation.</h2>
+          <h2>Checkout <span class="ink-word">automation.</span></h2>
           <p class="lab-intro">Follow one order from the coupon field to the order record. Try the JavaScript demos here, or open my Java projects on GitHub to see the automated tests and run them locally.</p>
           <div class="bench">
             <div class="intro">
@@ -303,7 +324,7 @@
                   <b>Sunday Shop</b>
                   <small>Coupon test · SAVE10</small>
                 </div>
-                <div class="mug"><div>✿</div></div>
+                <div class="mug" aria-hidden="true"><img alt="" class="mini-cup" /></div>
               </div>
               <div class="results">
                 <div class="thead">
@@ -363,7 +384,7 @@
         <div class="wide chapter flow reveal">
           <div>
             <div class="script">How I test</div>
-            <h2>Before the first click.</h2>
+            <h2>Before the <span class="ink-word">first click.</span></h2>
             <p>
               My testing starts when we talk through a requirement. Here’s how the software development
               life cycle (SDLC) and software testing life cycle (STLC) fit together for the coupon
@@ -468,13 +489,13 @@
         <div class="wide chapter bio reveal">
           <figure>
             <div class="pic">
-              <img data-icon="portrait.png" src="qa-portfolio/images/portrait.png" alt="Ayanita Malik" />
+              <img data-icon="portrait.webp" src="qa-portfolio/images/portrait.webp" alt="Ayanita Malik" />
             </div>
             <figcaption>Ayanita · Kolkata</figcaption>
           </figure>
           <div>
             <div class="script">A little about me</div>
-            <h2>How I found QA.</h2>
+            <h2>How I found <span class="ink-word">QA.</span></h2>
             <p>
               I joined a small startup after finishing my BCA in 2024. I worked across website
               operations, digital marketing and testing. I kept coming back to the same question. What
@@ -494,7 +515,7 @@
               >
                 Diwali sales analysis with Python</a>.
             </p>
-            <button class="openResume next">View my Resume</button>
+            <button class="openResume pill">View my Resume</button>
           </div>
         </div>
       </section>
@@ -503,7 +524,7 @@
       <section id="journey">
         <div class="wide chapter reveal">
           <div class="script">Experience &amp; education</div>
-          <h2>My path into testing.</h2>
+          <h2>My path into <span class="ink-word">testing.</span></h2>
           <div class="history">
             <div class="lineup">
               <button data-stop="0" aria-pressed="true">
@@ -537,7 +558,7 @@
         <div class="wide chapter reveal farewell">
           <div>
             <div class="script">Let’s talk</div>
-            <h2>Can I test what you’re building?</h2>
+            <h2>Can I test what you’re <span class="ink-word">building?</span></h2>
             <p>
               I’m open to full-time QA roles in Kolkata, including hybrid work, and to remote opportunities.
               I’d love to bring my manual testing experience and Selenium skills to your team.
@@ -628,6 +649,8 @@
         </section>
       </article>
     </template>
-    <script src="qa-portfolio/interactions.js?v=java1"></script>
+    <script src="qa-portfolio/interactions.js?v=motion4"></script>
+    <script src="qa-portfolio/motion.js"></script>
+    <script src="qa-portfolio/carousel.js"></script>
   </body>
 </html>
